@@ -54,3 +54,232 @@ print(isLeap(2004))
 print(isLeap(0))
 print(isLeap(1900))
 print(isLeap(2000))
+
+
+
+# Q4. Create a grading system based on marks:
+
+# Marks
+
+# Grade
+
+# 90–100
+
+# A
+
+# 80–89
+
+# B
+
+# 70–79
+
+# C
+
+# 60–69
+
+# D
+
+# Below 60
+
+# F
+
+# Also handle invalid marks.
+
+marks = float(input("Enter marks: "))
+
+if marks < 0 or marks > 100:
+    print("Invalid marks!")
+elif marks >= 90:
+    print("Grade: A")
+elif marks >= 80:
+    print("Grade: B")
+elif marks >= 70:
+    print("Grade: C")
+elif marks >= 60:
+    print("Grade: D")
+else:
+    print("Grade: F")   
+
+# Q5. Write a program that accepts three sides of a triangle and determines whether the triangle is:
+
+# Equilateral
+
+# Isosceles
+
+# Scalene
+
+# Invalid triangle
+
+a = float(input("Side 1: "))
+b = float(input("Side 2: "))
+c = float(input("Side 3: "))
+
+if a <= 0 or b <= 0 or c <= 0:
+    print("Invalid triangle")
+elif a + b > c and a + c > b and b + c > a:
+    if a == b == c:
+        print("Equilateral")
+    elif a == b or b == c or a == c:
+        print("Isosceles")
+    else:
+        print("Scalene")
+else:
+    print("Invalid triangle")   
+
+
+
+# Topic 4: Loops & Iteration
+# Medium → Hard
+# Q1. Print all numbers from 1 to 100 that are divisible by both 3 and 5.
+
+
+def print1to100():
+    for i in range(100):
+        if i % 3 == 0 and i % 5 == 0:
+            print(f"{i} is divisible by either 3 or 5")
+
+print1to100();
+
+
+# Q2. Write a program to calculate the factorial of a number using a loop.
+def factorial(num):
+    i = num
+    fact = 1
+    while i > 0:
+        fact *= i
+        i -= 1     
+    print(fact)
+
+factorial(5)       
+
+
+
+# Example: 5! = 120
+
+# Q3. Write a program to reverse an integer without converting it into a string.
+
+# Example: 12345 → 54321
+
+# Q4. Write a program to check whether a number is prime using a loop.
+
+# Q5. Write a program to print the following pattern:
+
+
+# text
+# 1
+# 12
+# 123
+# 1234
+# 12345
+# Topic 5: Type Conversion
+# Medium → Hard
+# Q1. Predict the output:
+
+
+# python
+# a = "10"
+# b = "20"
+
+# print(a + b)
+# print(int(a) + int(b))
+# Q2. What will happen?
+
+
+# python
+# x = "10.5"
+
+# print(int(x))
+# Explain why.
+
+# Q3. Write a program that accepts a floating-point number and converts it into:
+
+# Integer
+
+# String
+
+# Boolean
+
+# Print the resulting values and their types.
+
+# Q4. Predict the output:
+
+
+# python
+# print(bool(0))
+# print(bool(1))
+# print(bool(""))
+# print(bool("False"))
+# print(bool([]))
+# print(bool([0]))
+# Q5. Write a program that accepts a number in string format, converts it into an integer, and checks whether it is even or odd. Handle invalid input.
+
+# Topic 6: Python Strings
+# Medium → Hard
+# Q1. Predict the output:
+
+
+# python
+# text = "Python Programming"
+
+# print(text[0:6])
+# print(text[-11:])
+# print(text[::-1])
+# Q2. Write a program to count the number of vowels in a given string.
+
+# Q3. Write a program to check whether a string is a palindrome.
+
+# Example:
+
+# madam → Palindrome
+
+# hello → Not palindrome
+
+# Q4. Write a program to find the frequency of every character in a string.
+
+# Example:
+
+
+# text
+# Input: banana
+
+# Output:
+# b: 1
+# a: 3
+# n: 2
+# Q5. Write a program to find the second most frequent character in a string. Handle ties and cases where there aren't at least two distinct characters.
+
+# Topic 7: Lists, Tuples, Sets & Dictionaries
+# Medium → Hard
+# Q1. Predict the output:
+
+
+# python
+# numbers = [10, 20, 30, 40, 50]
+
+# numbers[1:4] = [99, 88]
+
+# print(numbers)
+# Q2. Write a program to remove duplicate elements from a list while preserving the original order.
+
+# Example:
+
+
+# python
+# [1, 2, 2, 3, 4, 3, 5]
+# Q3. Given two lists, find the common elements without using sets.
+
+
+# python
+# a = [1, 2, 3, 4, 5]
+# b = [3, 4, 5, 6, 7]
+# Q4. Write a program that counts the frequency of each element in a list using a dictionary.
+
+# Q5. Given a dictionary containing student names and marks, find:
+
+# Student with the highest marks.
+
+# Student with the lowest marks.
+
+# Average marks.
+
+# Students scoring above the average.
