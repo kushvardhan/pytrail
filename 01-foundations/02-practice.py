@@ -375,3 +375,35 @@ print(unique)
 # Average marks.
 
 # Students scoring above the average.
+
+students = {
+    "Rahul": 85,
+    "Priya": 92,
+    "Aman": 76,
+    "Sneha": 95,
+    "Karan": 68
+}
+
+# Highest marks
+highest = max(students, key=students.get)
+
+print("Student with highest marks:")
+print(highest, ":", students[highest])
+
+# Lowest marks
+lowest = min(students, key=students.get)
+
+print("\nStudent with lowest marks:")
+print(lowest, ":", students[lowest])
+
+# Average marks
+average = sum(students.values()) / len(students)
+
+print("\nAverage marks:", average)
+
+# Students scoring above average
+print("\nStudents scoring above average:")
+
+for name, marks in students.items():
+    if marks > average:
+        print(name, ":", marks)
