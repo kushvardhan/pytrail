@@ -286,7 +286,47 @@ print(isPalindrome("hello"));
 # b: 1
 # a: 3
 # n: 2
+
+text = input("Enter a string: ")
+
+frequency = {}
+
+for char in text:
+    if char in frequency:
+        frequency[char] += 1
+    else:
+        frequency[char] = 1
+
+for char, count in frequency.items():
+    print(char, ":", count)
+
+
+
 # Q5. Write a program to find the second most frequent character in a string. Handle ties and cases where there aren't at least two distinct characters.
+
+text = input("Enter a string: ")
+
+frequency = {}
+
+for char in text:
+    frequency[char] = frequency.get(char, 0) + 1
+
+if len(frequency) < 2:
+    print("Second most frequent character does not exist.")
+else:
+    sorted_chars = sorted(
+        frequency.items(),
+        key=lambda x: x[1],
+        reverse=True
+    )
+
+    second_frequency = sorted_chars[1][1]
+
+    print("Second most frequent character(s):")
+
+    for char, count in sorted_chars:
+        if count == second_frequency:
+            print(char, ":", count)
 
 # Topic 7: Lists, Tuples, Sets & Dictionaries
 # Medium → Hard
@@ -299,14 +339,26 @@ print(isPalindrome("hello"));
 # numbers[1:4] = [99, 88]
 
 # print(numbers)
+[10, 99, 88, 50]
+
 # Q2. Write a program to remove duplicate elements from a list while preserving the original order.
 
 # Example:
 
+numbers = [1, 2, 2, 3, 4, 3, 5]
+
+unique = []
+
+for num in numbers:
+    if num not in unique:
+        unique.append(num)
+
+print(unique)
 
 # python
 # [1, 2, 2, 3, 4, 3, 5]
 # Q3. Given two lists, find the common elements without using sets.
+
 
 
 # python
