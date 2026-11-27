@@ -152,15 +152,36 @@ def factorial(num):
 
 factorial(5)       
 
-
-
 # Example: 5! = 120
 
 # Q3. Write a program to reverse an integer without converting it into a string.
 
 # Example: 12345 → 54321
 
+def revInt(num):
+    rev = 0
+    while num > 0:
+        rem = num % 10
+        rev = rev * 10 + rem  
+        num = num // 10
+    print(rev)
+
+revInt(123)  
+    
+
 # Q4. Write a program to check whether a number is prime using a loop.
+
+def isPrime(num):
+    i = 2
+    while i <= num // 2:
+        if num % i == 0:
+            return "not prime"      
+    return f"{num} is prime"     
+
+print(isPrime(17))  
+print(isPrime(60))    
+
+
 
 # Q5. Write a program to print the following pattern:
 
@@ -175,20 +196,29 @@ factorial(5)
 # Medium → Hard
 # Q1. Predict the output:
 
+def pattern(num):
+    for i in range(1, num + 1):
+        for j in range(1, i + 1):
+            print(j, end="")
+        print()
+
+pattern(5)   
 
 # python
 # a = "10"
 # b = "20"
 
-# print(a + b)
-# print(int(a) + int(b))
+# print(a + b)  #1020
+# print(int(a) + int(b)) #30
+
+
 # Q2. What will happen?
 
 
 # python
 # x = "10.5"
 
-# print(int(x))
+# print(int(x)) #10
 # Explain why.
 
 # Q3. Write a program that accepts a floating-point number and converts it into:
@@ -233,6 +263,16 @@ factorial(5)
 # madam → Palindrome
 
 # hello → Not palindrome
+
+def isPalindrome(str):
+    for i in range((len(str)//2)):
+        if str[i]!=str[len(str)-1-i]:
+            return "not palindrome"
+    return "palindrome"
+
+print(isPalindrome("madam"));
+print(isPalindrome("hello"));
+
 
 # Q4. Write a program to find the frequency of every character in a string.
 
