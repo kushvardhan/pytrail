@@ -1,6 +1,11 @@
 from fastapi import FastAPI
+from pydantic import BaseModel
 
 app = FastAPI()
+
+class Custom(BaseModel):
+    name: str
+    age: int
 
 @app.get("/ping")
 async def root():
@@ -20,11 +25,12 @@ async def read_blog_comments():
         "message": "Blog Comment"
     }
 
-@app.get("/blogs/{blog_id}")
-async def read_blog(blog_id:int, q: str=None, name: str=''):
+@app.post("/blogs/{blog_id}")
+async def read_blog(blog_id:int, request_body: Custom ,q: str=None, name: str=''):
     print(q,name);
     return {
         "blog_id": blog_id,
-        "response": 200
+        "response": 200,
+        "request_body": request_body
     }
 
