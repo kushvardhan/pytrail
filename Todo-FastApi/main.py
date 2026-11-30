@@ -34,5 +34,19 @@ async def getTodoById(id: int):
             "error": "Todo not Found"
         }
 
+@app.post('/todos')
+async def createTodo(todo: Todo):
+    todos.append(todo.dict())
+    return todos[-1]
 
-
+@app.delete('/todos/{id}')
+async def deleteTodo(id:int):
+    for todo in todos:
+        if todo['id'] == id:
+            todos.remove(todo)
+            return {
+                "message": "Todo Deleted successfully"
+            }
+        return {
+            "error": "Todo not found"
+        }
