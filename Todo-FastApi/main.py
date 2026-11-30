@@ -2,51 +2,47 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from typing import Optional
 
-app=FastAPI()
-
-todos=[]
+app = FastAPI()
+todos = []
 
 class Todo(BaseModel):
-    id:int
-    title:str
+    id: int
+    title: str
     description: Optional[str] = None
     completed: bool = False
 
-
 @app.get('/ping')
 async def ping():
-    return {
-        "message":"PING CHECK from TODO fastapi app"
-    }
+    return {"message": "PING CHECK from TODO fastapi app"}
 
 @app.get('/todos')
 async def getTodos():
-    return {
-        "Todos": todos
-    }
+    return {"Todos": todos}
 
 @app.get('/todos/{id}')
 async def getTodoById(id: int):
     for todo in todos:
-        if todo['id'] == todo_id:
-            return todo
-        return {
-            "error": "Todo not Found"
-        }
+        if todo['id'] == id:
+            return {"id": id, "todo": todo, "todos": todos}
+    return {"error": "Todo not found", "todos": todos}
 
 @app.post('/todos')
 async def createTodo(todo: Todo):
-    todos.append(todo.dict())
-    return todos[-1]
+    todos.append(todo.model_dump())
+    return {"id": todo.id, "message": "Todo created successfully", "todos": todos}
 
 @app.delete('/todos/{id}')
-async def deleteTodo(id:int):
-    for todo in todos:
+async def deleteTodo(id: int):
+    for i, todo in enumerate(todos):
         if todo['id'] == id:
-            todos.remove(todo)
-            return {
-                "message": "Todo Deleted successfully"
-            }
-        return {
-            "error": "Todo not found"
-        }
+            todos.pop(i)
+            return {"id": id, "message": "Todo deleted successfully", "todos": todos}
+    return {"error": "Todo not found", "todos": todos}
+
+@app.put('/todos/{id}')
+async def updateTodo(id: int, todo: Todo):
+    for i, t in enumerate(todos):
+        if t['id'] == id:
+            todos[i] = todo.model_dump()
+            return {"id": id, "message": "Todo updated successfully", "todos": todos}
+    return {"error": "Todo not found", "todos": todos}   
