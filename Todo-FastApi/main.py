@@ -21,9 +21,9 @@ async def getTodos():
 
 @app.get('/todos/{id}')
 async def getTodoById(id: int):
-    for todo in todos:
-        if todo['id'] == id:
-            return {"id": id, "todo": todo, "todos": todos}
+    for i in range(len(todos)):
+        if todos[i]['id'] == id:
+            return {"id": id, "todo": todos[i], "todos": todos}
     return {"error": "Todo not found", "todos": todos}
 
 @app.post('/todos')
@@ -33,16 +33,16 @@ async def createTodo(todo: Todo):
 
 @app.delete('/todos/{id}')
 async def deleteTodo(id: int):
-    for i, todo in enumerate(todos):
-        if todo['id'] == id:
+    for i in range(len(todos)):
+        if todos[i]['id'] == id:
             todos.pop(i)
             return {"id": id, "message": "Todo deleted successfully", "todos": todos}
     return {"error": "Todo not found", "todos": todos}
 
 @app.put('/todos/{id}')
 async def updateTodo(id: int, todo: Todo):
-    for i, t in enumerate(todos):
-        if t['id'] == id:
+    for i in range(len(todos)):
+        if todos[i]['id'] == id:
             todos[i] = todo.model_dump()
             return {"id": id, "message": "Todo updated successfully", "todos": todos}
     return {"error": "Todo not found", "todos": todos}   
