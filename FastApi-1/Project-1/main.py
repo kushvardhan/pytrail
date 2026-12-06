@@ -1,36 +1,27 @@
-from fastapi import FastAPI
+from fastapi import FastAPI      
 from pydantic import BaseModel
 
-app = FastAPI()
+app = FastAPI()                   
 
 class Custom(BaseModel):
     name: str
     age: int
 
-@app.get("/ping")
-async def root():
-    return {
-        "message":"Hello World"
-    }
+
+@app.get('/ping')
+async def ping():
+    return {"message": "Ping Checkkk"}
 
 @app.get('/')
-async def root():
-    return {
-        "messsage": "Welcome"
-    }
+async def home():
+    return {"message": "Welcome"}
 
-@app.get("/blogs/comments")
-async def read_blog_comments():
-    return {
-        "message": "Blog Comment"
-    }
-
-@app.post("/blogs/{blog_id}")
-async def read_blog(blog_id:int, request_body: Custom ,q: str=None, name: str=''):
-    print(q,name);
+@app.get("/blogs/{blog_id}")
+async def get_blog(blog_id: int, req_body: Custom):
+    print(req_body)
     return {
         "blog_id": blog_id,
-        "response": 200,
-        "request_body": request_body
-    }
-
+        "req_body": req_body,
+        "message": "Blog id PAGE",
+        "status": "200 Success"
+    }   
