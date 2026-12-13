@@ -420,3 +420,37 @@ def fibonacci(num):
     return arrFibo   
 
 print(fibonacci(5))  
+
+
+# Matrix multiplication
+result = []
+
+for i in range(len(A)):
+    row = []
+    for j in range(len(B[0])):
+        total = 0
+
+        for k in range(len(B)):
+            total += A[i][k] * B[k][j]
+
+        row.append(total)
+
+    result.append(row)
+
+for row in result:
+    print(row)
+
+
+# transpose matrix
+result = []
+
+for i in range(len(A[0])):
+    row = []
+
+    for j in range(len(A)):
+        row.append(A[j][i])
+
+    result.append(row)
+
+for row in result:
+    print(row)
