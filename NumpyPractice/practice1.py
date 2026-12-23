@@ -40,6 +40,8 @@ print(f"Row 1:\n", arr2[0])  # or arr2[:,0]
 print(f"first 3 column of all the rows:\n", arr2[:, 0:3])
 print(f"skip first column and print all the rest column:\n", arr2[:, 1:])
 print(f"alternate column till the rest column:\n", arr2[:, 1::2])
+print(f"Column in reverse:\n", arr2[:, ::-1])
+print(f"first 4 quadrant: \n", arr2[0:2,0:2])
 
 
 
