@@ -39,3 +39,43 @@ print(scores < 60)
 # if any one has scored less than 60 it'll get 0
 scores[scores < 60] = 0
 print(scores)
+
+
+# BROADCASTING
+
+# for broadcasting either the last element (NO. OF COLUMNS) of both sizes should match or one of them has 1 
+# 1
+array1 = np.array([[1,2,3,4]])
+array2 = np.array([[1],[2],[3],[4]])
+print(np.shape(array1)) # (1,4)
+print(np.shape(array2)) # (4,1)
+print(array1 * array2)
+
+# 2
+array3 = np.array([[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]])
+array4 = np.array([[1],[2],[3],[4]])
+print(np.shape(array3)) # (4,4)
+print(np.shape(array4)) # (4,1)
+print(array1 * array2)
+
+# 3
+array5= np.array([[1,2,3,4,5,6,7,8,9,10]])
+array6=np.array([[1],[2],[3],[4],[5],[6],[7],[8],[9],[10]])
+print(np.shape(array5)) # (1,10)
+print(np.shape(array6)) # (10,1)
+print(array5 * array6)
+
+
+# Aggregate Functions = summerize data and typically return a single value
+
+aggArr - np.array([[1,2,3,4,5],[6,7,8,9,10]])
+print(np.sum(array))
+print(np.mean(array))
+print(np.std(array))    # standard deviation
+print(np.var(array))    # variant = square of standard deviation
+print(np.min(array))
+print(np.max(array))
+print(np.argmin(array)) # position of the minimum value
+print(np.argmax(array)) # position of the minimum value
+
+
