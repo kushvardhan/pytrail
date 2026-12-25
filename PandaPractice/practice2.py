@@ -40,9 +40,24 @@ df2 = pd.read_json("pokemon.json")
 
 # Exercise: Let user input the pokemon name and then show their property
 
-pokemon = input("Enter a Pokemon Name: ")
+# pokemon = input("Enter a Pokemon Name: ")
 
-try:
-    print(df.loc[pokemon])
-except KeyError:
-    print(f"{pokemon} not found")
+# try:
+#     print(df.loc[pokemon])
+# except KeyError:
+#     print(f"{pokemon} not found")
+
+
+# Filtering = Keeping the rows that match a condition
+
+tall_pokemon= df[df["Height"]>=2]
+heavy_pokemon= df[df["Weight"]>=50]
+legendary_pokemon= df[df["Legendary"]==1]
+flying_water_pokemon= df[(df["Type1"]=="Water") & (df["Type2"]=="Flying")]
+
+water_water_pokemon= df[(df["Type1"]=="Water") | (df["Type2"]=="Water")]
+
+
+
+print(flying_water_pokemon)
+print(water_water_pokemon)
